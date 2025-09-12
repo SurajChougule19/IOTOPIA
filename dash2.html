@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Credits Monitoring Dashboard</title>
+    <link rel="stylesheet" href="dash.css">
+    <script src="dash1.js"></script>
+
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>CarbonChain</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="showSection('iot')">
+                    <i class="fas fa-satellite-dish"></i>
+                    <span>IoT Monitoring</span>
+                </div>
+                <div class="nav-item" onclick="showSection('analytics')">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Analytics</span>
+                </div>
+                <div class="nav-item" onclick="showSection('trading')">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Carbon Trading</span>
+                </div>
+                <div class="nav-item" onclick="showSection('emissions')">
+                    <i class="fas fa-smog"></i>
+                    <span>Real-time Emissions</span>
+                </div>
+            </nav>
+            
+            <div class="status-indicator">
+                <div class="status-dot safe" id="systemStatus"></div>
+                <span id="statusText">System Healthy</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="main-container">
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="section active">
+            <h1 class="section-title">Carbon Credits Dashboard</h1>
+            
+            <!-- Key Metrics -->
+            <div class="dashboard-grid">
+                <div class="card safe">
+                    <div class="card-header">
+                        <h3 class="card-title">Total Carbon Credits</h3>
+                        <div class="card-icon safe">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value safe" id="totalCredits">15,247</div>
+                    <div class="metric-label">Credits Available</div>
+                    <div class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+12.5% from last month</span>
+                    </div>
+                </div>
+
+                <div class="card warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Monthly Emissions</h3>
+                        <div class="card-icon warning">
+                            <i class="fas fa-smog"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value warning" id="monthlyEmissions">8,456</div>
+                    <div class="metric-label">Tons CO2</div>
+                    <div class="metric-change positive">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>-5.3% improvement</span>
+                    </div>
+                </div>
+
+                <div class="card safe">
+                    <div class="card-header">
+                        <h3 class="card-title">Carbon Credit Balance</h3>
+                        <div class="card-icon safe">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value safe" id="creditBalance">$1,247,850</div>
+                    <div class="metric-label">USD Value</div>
+                    <div class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+18.7% portfolio growth</span>
+                    </div>
+                </div>
+
+                <div class="card danger">
+                    <div class="card-header">
+                        <h3 class="card-title">Risk Assessment</h3>
+                        <div class="card-icon danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value danger" id="riskLevel">Medium</div>
+                    <div class="metric-label">Alert Level</div>
+                    <div class="metric-change negative">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>3 facilities need attention</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industry Overview -->
+            <div class="industry-overview">
+                <div class="card">
+                    <h3 class="card-title">Industry Overview</h3>
+                    <div class="industry-list" id="industryList">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading industry data from Firebase...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Emission Trends</h3>
+                    <div class="chart-container">
+                        <canvas id="emissionTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Section -->
+            <div class="rewards-grid">
+                <div class="card">
+                    <h3 class="card-title">Performance Leaderboard</h3>
+                    <div class="leaderboard" id="leaderboard">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading leaderboard data...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card top-performer">
+                    <h3 class="card-title">Top Performer</h3>
+                    <div class="performer-name" id="topPerformer">Tesla Manufacturing</div>
+                    <div class="performer-points" id="topPoints">24,750 Credits</div>
+                    <p style="margin-top: 1rem; opacity: 0.8;">Outstanding carbon reduction this quarter!</p>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="chart-grid">
+                <div class="card">
+                    <h3 class="card-title">Carbon Credit Balance Over Time</h3>
+                    <div class="chart-container">
+                        <canvas id="creditBalanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Emissions vs Credits Comparison</h3>
+                    <div class="chart-container">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates -->
+            <div class="certificates-grid" id="certificates">
+                <div class="certificate">
+                    <h3>Excellence Award</h3>
+                    <div class="certificate-year">2024</div>
+                    <div class="certificate-type">Carbon Neutral Achievement</div>
+                </div>
+                
+                <div class="certificate">
+                    <h3>Innovation Award</h3>
+                    <div class="certificate-year">2024</div>
+                    <div class="certificate-type">Green Technology Leader</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IOT MONITORING SECTION -->
+        <section id="iot" class="section">
+            <h1 class="section-title">IoT Environmental Monitoring</h1>
+            
+            <div class="dashboard-grid">
+                <div class="card safe">
+                    <div class="card-header">
+                        <h3 class="card-title">Air Quality Index</h3>
+                        <div class="card-icon safe">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value safe" id="airQuality">87</div>
+                    <div class="metric-label">AQI Level - Good</div>
+                </div>
+
+                <div class="card warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Temperature</h3>
+                        <div class="card-icon warning">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value warning" id="temperature">24.5°C</div>
+                    <div class="metric-label">Average Temperature</div>
+                </div>
+
+                <div class="card safe">
+                    <div class="card-header">
+                        <h3 class="card-title">Humidity</h3>
+                        <div class="card-icon safe">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value safe" id="humidity">62%</div>
+                    <div class="metric-label">Relative Humidity</div>
+                </div>
+
+                <div class="card warning">
+                    <div class="card-header">
+                        <h3 class="card-title">CO2 Levels</h3>
+                        <div class="card-icon warning">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value warning" id="co2Level">418</div>
+                    <div class="metric-label">PPM - Moderate</div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="card">
+                    <h3 class="card-title">Environmental Trends</h3>
+                    <div class="chart-container">
+                        <canvas id="environmentalChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Sensor Network Status</h3>
+                    <div class="chart-container">
+                        <canvas id="sensorStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI ANALYTICS SECTION -->
+        <section id="analytics" class="section">
+            <h1 class="section-title">AI-Powered Analytics</h1>
+            
+            <div class="dashboard-grid">
+                <div class="card safe">
+                    <div class="card-header">
+                        <h3 class="card-title">Prediction Accuracy</h3>
+                        <div class="card-icon safe">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value safe">94.2%</div>
+                    <div class="metric-label">AI Model Performance</div>
+                </div>
+
+                <div class="card warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Next Week Forecast</h3>
+                        <div class="card-icon warning">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value warning">+5.7%</div>
+                    <div class="metric-label">Emission Increase Expected</div>
+                </div>
+
+                <div class="card safe">
+                    <div class="card-header">
+                        <h3 class="card-title">Optimization Potential</h3>
+                        <div class="card-icon safe">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value safe">23%</div>
+                    <div class="metric-label">Efficiency Improvement</div>
+                </div>
+
+                <div class="card safe">
+                    <div class="card-header">
+                        <h3 class="card-title">ROI Projection</h3>
+                        <div class="card-icon safe">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value safe">+187%</div>
+                    <div class="metric-label">12-Month Projection</div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="card">
+                    <h3 class="card-title">AI Predictions vs Actual</h3>
+                    <div class="chart-container">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Recommendations Impact</h3>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARBON TRADING SECTION -->
+        <section id="trading" class="section">
+            <h1 class="section-title">Carbon Credits Trading</h1>
+            
+            <div class="trading-panel">
+                <div class="trade-form">
+                    <h3>Buy Carbon Credits</h3>
+                    <div class="form-group">
+                        <label>Credit Type</label>
+                        <select id="buyType">
+                            <option>Renewable Energy</option>
+                            <option>Forest Conservation</option>
+                            <option>Clean Technology</option>
+                            <option>Carbon Capture</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity (Tons CO2)</label>
+                        <input type="number" id="buyQuantity" placeholder="Enter quantity" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Price per Ton ($)</label>
+                        <input type="number" id="buyPrice" placeholder="45.50" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Cost: $<span id="buyCost">0.00</span></label>
+                    </div>
+                    <button class="trade-btn buy-btn" onclick="executeBuy()">
+                        <i class="fas fa-shopping-cart"></i> Buy Credits
+                    </button>
+                </div>
+
+                <div class="trade-form">
+                    <h3>Sell Carbon Credits</h3>
+                    <div class="form-group">
+                        <label>Credit Type</label>
+                        <select id="sellType">
+                            <option>Renewable Energy</option>
+                            <option>Forest Conservation</option>
+                            <option>Clean Technology</option>
+                            <option>Carbon Capture</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity (Tons CO2)</label>
+                        <input type="number" id="sellQuantity" placeholder="Enter quantity" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Price per Ton ($)</label>
+                        <input type="number" id="sellPrice" placeholder="45.50" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Revenue: $<span id="sellRevenue">0.00</span></label>
+                    </div>
+                    <button class="trade-btn sell-btn" onclick="executeSell()">
+                        <i class="fas fa-hand-holding-usd"></i> Sell Credits
+                    </button>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="card">
+                    <h3 class="card-title">Market Prices</h3>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Trading Volume</h3>
+                    <div class="chart-container">
+                        <canvas id="volumeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REAL-TIME EMISSIONS SECTION -->
+        <section id="emissions" class="section">
+            <h1 class="section-title">Real-time Emissions Monitoring</h1>
+            
+            <div class="emissions-monitor" id="emissionsMonitor">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading emission sources...</p>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="card">
+                    <h3 class="card-title">Real-time Emission Levels</h3>
+                    <div class="chart-container">
+                        <canvas id="realTimeEmissionsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Source Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="sourceDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+</body>
+</html>
