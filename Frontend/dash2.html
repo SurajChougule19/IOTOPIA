@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +10,23 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+    <script>
+        function toggleDropdown() {
+  document.querySelector(".profile").classList.toggle("active");
+}
+
+// Close dropdown if clicked outside
+document.addEventListener("click", function(event) {
+  const profile = document.querySelector(".profile");
+  if (!profile.contains(event.target)) {
+    profile.classList.remove("active");
+  }
+});
+
+    </script>
 
 </head>
+
 <body>
     <!-- HEADER -->
     <header class="header">
@@ -19,7 +35,7 @@
                 <i class="fas fa-leaf"></i>
                 <span>CarbonChain</span>
             </div>
-            
+
             <nav class="nav-menu">
                 <div class="nav-item active" onclick="showSection('dashboard')">
                     <i class="fas fa-tachometer-alt"></i>
@@ -42,10 +58,16 @@
                     <span>Real-time Emissions</span>
                 </div>
             </nav>
-            
+
             <div class="status-indicator">
                 <div class="status-dot safe" id="systemStatus"></div>
                 <span id="statusText">System Healthy</span>
+            </div>
+            <div class="profile" onclick="toggleDropdown()">
+                <img src="https://i.pinimg.com/564x/c0/ff/73/c0ff7389878f57315b48734604454238.jpg" alt="Industry Logo">
+                <div class="dropdown">
+                    <a href="#">Logout</a>
+                </div>
             </div>
         </div>
     </header>
@@ -54,8 +76,8 @@
     <main class="main-container">
         <!-- DASHBOARD SECTION -->
         <section id="dashboard" class="section active">
-            <h1 class="section-title">Carbon Credits Dashboard</h1>
-            
+            <h1 class="section-title">Dashboard</h1>
+
             <!-- Key Metrics -->
             <div class="dashboard-grid">
                 <div class="card safe">
@@ -183,7 +205,7 @@
                     <div class="certificate-year">2024</div>
                     <div class="certificate-type">Carbon Neutral Achievement</div>
                 </div>
-                
+
                 <div class="certificate">
                     <h3>Innovation Award</h3>
                     <div class="certificate-year">2024</div>
@@ -195,7 +217,7 @@
         <!-- IOT MONITORING SECTION -->
         <section id="iot" class="section">
             <h1 class="section-title">IoT Environmental Monitoring</h1>
-            
+
             <div class="dashboard-grid">
                 <div class="card safe">
                     <div class="card-header">
@@ -262,7 +284,7 @@
         <!-- AI ANALYTICS SECTION -->
         <section id="analytics" class="section">
             <h1 class="section-title">AI-Powered Analytics</h1>
-            
+
             <div class="dashboard-grid">
                 <div class="card safe">
                     <div class="card-header">
@@ -329,7 +351,7 @@
         <!-- CARBON TRADING SECTION -->
         <section id="trading" class="section">
             <h1 class="section-title">Carbon Credits Trading</h1>
-            
+
             <div class="trading-panel">
                 <div class="trade-form">
                     <h3>Buy Carbon Credits</h3>
@@ -406,7 +428,7 @@
         <!-- REAL-TIME EMISSIONS SECTION -->
         <section id="emissions" class="section">
             <h1 class="section-title">Real-time Emissions Monitoring</h1>
-            
+
             <div class="emissions-monitor" id="emissionsMonitor">
                 <div class="loading">
                     <div class="spinner"></div>
@@ -432,6 +454,7 @@
         </section>
     </main>
 
-    
+
 </body>
+
 </html>

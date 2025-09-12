@@ -17,12 +17,17 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
 }
+@keyframes bgAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
 /* HEADER */
 .header {
     background: linear-gradient(135deg, #06402B 0%, #81db8e 100%);
     color: white;
-    padding: 1rem 2rem;
+    padding: 10px 20px; 
     box-shadow: 0 4px 20px rgba(240, 243, 240, 0.1);
     position: sticky;
     top: 0;
@@ -31,11 +36,28 @@ body {
 
 .header-content {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1400px;
+    justify-content: flex-start;
+    align-items: left;
+    max-width: 1400px ;
     margin: 0 auto;
+    gap: 8px;
+    opacity: 0;
+      animation: slideDown 2s ease-out forwards;
 }
+.logo i {
+      color: #388e3c;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
 
 .logo {
     display: flex;
@@ -54,21 +76,21 @@ body {
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 10px;
 }
 
 .nav-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 20px;
+    gap: 15px;
+    padding: 15px 5px;
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .nav-item:hover {
@@ -84,7 +106,7 @@ body {
 .status-indicator {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
     background: rgba(255, 255, 255, 0.15);
     padding: 8px 15px;
     border-radius: 20px;
@@ -109,7 +131,68 @@ body {
 .status-dot.danger {
     background: #f44336;
 }
+.profile {
+    position: relative;
+    cursor: pointer;
+    margin-left: auto; /* make sure it stays at the rightmost */
+}
 
+.profile img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid white;
+    transition: transform 0.2s ease;
+}
+
+.profile img:hover {
+    transform: scale(1.05);
+}
+
+/* Dropdown menu */
+.dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    color: black;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    min-width: 130px;
+    z-index: 1000;
+    overflow: hidden;
+    animation: fadeIn 0.3s ease;
+}
+
+.dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    font-size: 0.9rem;
+    transition: background 0.2s ease;
+}
+
+.dropdown a:hover {
+    background: #f1f1f1;
+}
+
+.profile.active .dropdown {
+    display: block;
+}
+
+/* Small fade animation for dropdown */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 /* MAIN CONTENT */
 .main-container {
     max-width: 1400px;
@@ -129,7 +212,7 @@ body {
 .section-title {
     font-size: 2.5rem;
     font-weight: 700;
-    color: blueviolet;
+    color: grey;
     margin-bottom: 2rem;
     text-align: center;
 }
