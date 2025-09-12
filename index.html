@@ -1,0 +1,23 @@
+<script type="module">
+  // Import Firebase services you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // Your Firebase config (replace with yours)
+  const firebaseConfig = {
+    apiKey: "AIzaSyB4a4NXYbLhAlNzN96sNj-NfgFos0wuhGM",
+    authDomain: "carbon-tracker-ac302.firebaseapp.com",
+    projectId: "carbon-tracker-ac302",
+    storageBucket:"carbon-tracker-ac302.firebasestorage.app",
+    messagingSenderId: "776603784693",
+    appId: "1:776603784693:web:a95f8f4ef025e84cf63cbc"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  console.log("✅ Firebase connected!");
+</script>
