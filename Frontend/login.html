@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Credit login page</title>
+    <link rel="stylesheet" href="login.css">
+    <script type="module">
+        // Import Firebase services you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Your Firebase config (replace with yours)
+        const firebaseConfig = {
+            apiKey: "AIzaSyB4a4NXYbLhAlNzN96sNj-NfgFos0wuhGM",
+            authDomain: "carbon-tracker-ac302.firebaseapp.com",
+            projectId: "carbon-tracker-ac302",
+            storageBucket: "carbon-tracker-ac302.firebasestorage.app",
+            messagingSenderId: "776603784693",
+            appId: "1:776603784693:web:a95f8f4ef025e84cf63cbc"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        console.log("✅ Firebase connected!");
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+                <div class="logo-text">CarbonChain</div>
+            </div>
+            <h2>Blockchain-Powered Carbon Credit Management</h2>
+            <p>Track emissions, manage carbon credits, and ensure compliance with our integrated IoT and AI platform
+                designed for Karnataka's industrial sector.</p>
+
+            <ul class="features">
+                <li><i class="fas fa-link"></i> Blockchain-secured transactions</li>
+                <li><i class="fas fa-microchip"></i> Real-time IoT monitoring</li>
+                <li><i class="fas fa-brain"></i> AI-powered analytics</li>
+                <li><i class="fas fa-chart-line"></i> Emission tracking & reporting</li>
+                <li><i class="fa-regular fa-cloud"></i>Carbon Credits trading</li>
+            </ul>
+        </div>
+
+        <div class="right-panel">
+            <h2>Sign In</h2>
+            <p class="subtitle">Access your carbon credit management dashboard</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="userId">User ID</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="userId" placeholder="Enter your user ID" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <div class="remember-forgot">
+                    <div class="remember">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+
+            <div class="register-link">
+                Don't have an account? <a href="signup.html">Sign Up</a>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

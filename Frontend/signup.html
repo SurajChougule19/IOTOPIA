@@ -17,36 +17,36 @@
     <div class="signup-container">
         <!-- Logo Section -->
         <div class="logo-section">
-            <div class="logo"><img src="pic.jpg" alt="logo"/></div>
+            <div class="logo"><img src="image.jpg" alt="logo"/></div>
             <h1 class="signup-title">Create Your Account</h1>
             <p class="signup-subtitle">Join thousands of users worldwide</p>
         </div>
 
         <!-- Sign Up Form -->
-        <form class="signup-form" id="signupForm">
+        <form class="signup-form" id ="signupForm">
             <!-- Full Name -->
             <div class="form-group">
-                <label for="fullName">Full Name</label>
+                <label for="userId">User ID</label>
                 <input 
                     type="text" 
-                    id="fullName" 
-                    name="fullName" 
+                    id="userId" 
+                    name="userId" 
                     class="form-input" 
-                    placeholder="Enter your full name"
+                    placeholder="Create a unique User ID"
                     required
                 >
-                <div class="error-message">Please enter your full name</div>
+                <div class="error-message">Please enter a User ID</div>
             </div>
 
             <!-- Email Address -->
             <div class="form-group">
-                <label for="email">Email Address</label>
+                <label for="email">Username</label>
                 <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
+                    type="text" 
+                    id="username" 
+                    name="username" 
                     class="form-input" 
-                    placeholder="Enter your email address"
+                    placeholder="Enter your username"
                     required
                 >
                 <div class="error-message">Please enter a valid email address</div>
@@ -125,9 +125,9 @@
 
         <!-- Sign In Link -->
         <p class="signin-link">
-            Already have an account? <a href="#" id="signinLink">Sign In</a>
+            Already have an account? <a href="login.html">Sign In</a>
         </p>
     </div>
-
+    <script type="module" src="signup.js"></script>
 </body>
 </html>
